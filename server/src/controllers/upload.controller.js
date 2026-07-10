@@ -1,3 +1,6 @@
+const path = require("path");
+const { extractZip } = require("../services/zip.service");
+
 const uploadProject = (req, res) => {
     if (!req.file) {
         return res.status(400).json({
@@ -6,15 +9,20 @@ const uploadProject = (req, res) => {
         });
     }
 
+    // Full path of uploaded ZIP
+    const zipPath = path.join(__dirname, "../uploads", req.file.filename);
+
+    // Project ID = uploaded filename without .zip
+    const projectId = req.file.filename.replace(".zip", "");
+
+    // Extract ZIP
+    const workspacePath = extractZip(zipPath, projectId);
+
     return res.status(200).json({
         success: true,
-        message: "Project uploaded successfully.",
-        file: {
-            originalName: req.file.originalname,
-            storedName: req.file.filename,
-            size: req.file.size,
-            mimeType: req.file.mimetype
-        }
+        message: "Project uploaded and extracted successfully.",
+        projectId,
+        workspace: workspacePath
     });
 };
 
