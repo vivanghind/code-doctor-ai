@@ -1,6 +1,6 @@
 const express = require("express");
 const cors = require("cors");
-
+const uploadRoutes = require("./routes/upload.routes");
 const healthRoutes = require("./routes/health.routes");
 
 const app = express();
@@ -11,5 +11,6 @@ app.use(express.json());
 
 // Routes
 app.use("/api/health", healthRoutes);
+app.use("/api/upload", uploadRoutes);
 
 module.exports = app;
