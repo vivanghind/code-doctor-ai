@@ -1,3 +1,0 @@
-# Collections
-
-Businesses, Users, Locations, Tasks, Tickets...

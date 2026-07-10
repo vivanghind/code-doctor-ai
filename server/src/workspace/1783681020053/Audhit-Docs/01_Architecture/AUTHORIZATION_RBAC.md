@@ -1,3 +1,0 @@
-# RBAC
-
-Role-based permissions.
