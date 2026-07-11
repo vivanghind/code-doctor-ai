@@ -1,3 +1,4 @@
+const fileReaderRoutes = require("./routes/fileReader.routes");
 const fileDiscoveryRoutes = require("./routes/fileDiscovery.routes");
 const detectorRoutes = require("./routes/detector.routes");
 const scannerRoutes = require("./routes/scanner.routes");
@@ -18,5 +19,6 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/scan", scannerRoutes);
 app.use("/api/detect", detectorRoutes);
 app.use("/api/discover", fileDiscoveryRoutes);
+app.use("/api/read", fileReaderRoutes);
 
 module.exports = app;
