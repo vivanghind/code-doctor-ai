@@ -1,3 +1,5 @@
+const fileDiscoveryRoutes = require("./routes/fileDiscovery.routes");
+const detectorRoutes = require("./routes/detector.routes");
 const scannerRoutes = require("./routes/scanner.routes");
 const express = require("express");
 const cors = require("cors");
@@ -14,5 +16,7 @@ app.use(express.json());
 app.use("/api/health", healthRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/scan", scannerRoutes);
+app.use("/api/detect", detectorRoutes);
+app.use("/api/discover", fileDiscoveryRoutes);
 
 module.exports = app;
