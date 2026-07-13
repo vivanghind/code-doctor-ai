@@ -1,34 +1,35 @@
-function ReviewResult({ data }) {
-    if (!data) return null;
+import ReactMarkdown from "react-markdown";
+
+function ReviewResult({ data, meta }) {
+    const review = data?.review;
+
+    if (!review) {
+        return null;
+    }
 
     return (
-        <div>
-            <h2>AI Review</h2>
+        <section className="review-result">
+            <div className="review-header">
+                <div>
+                    <h2>AI Code Review</h2>
+                    <p>Model: {data.model || "Gemini"}</p>
+                </div>
 
-            <p>
-                <strong>Review:</strong>
-            </p>
-            <p>{data.review}</p>
+                {meta && (
+                    <div className="review-meta">
+                        <span>
+                            {meta.cacheHit
+                                ? "Loaded from cache"
+                                : `${(meta.totalTime / 1000).toFixed(2)} seconds`}
+                        </span>
+                    </div>
+                )}
+            </div>
 
-            <br />
-
-            <p>
-                <strong>Generated Prompt:</strong>
-            </p>
-
-            <pre
-                style={{
-                    whiteSpace: "pre-wrap",
-                    textAlign: "left",
-                    padding: "10px",
-                    border: "1px solid #444",
-                    borderRadius: "8px",
-                    overflowX: "auto",
-                }}
-            >
-                {data.prompt}
-            </pre>
-        </div>
+            <div className="markdown-content">
+                <ReactMarkdown>{review}</ReactMarkdown>
+            </div>
+        </section>
     );
 }
 

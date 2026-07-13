@@ -58,7 +58,12 @@ function UploadBox() {
 
             {errorMessage && <p>{errorMessage}</p>}
 
-            {result && <ReviewResult data={result.data} />}
+            {result && (
+                <ReviewResult
+                    data={result.data}
+                    meta={result.meta}
+                />
+            )}
         </section>
     );
 }
