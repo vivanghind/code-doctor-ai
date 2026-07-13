@@ -73,6 +73,7 @@ function discoverFiles(directory, base = directory, files = []) {
         } else {
 
             if (IMPORTANT_FILES.includes(item)) {
+                console.log("FOUND:", item);
 
                 files.push({
                     name: item,
