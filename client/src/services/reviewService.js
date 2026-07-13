@@ -6,10 +6,14 @@ export const reviewProject = async (workspacePath) => {
         headers: {
             "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-            workspacePath,
-        }),
+        body: JSON.stringify({ workspacePath }),
     });
 
-    return response.json();
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error || `Request failed with status ${response.status}`);
+    }
+
+    return data;
 };

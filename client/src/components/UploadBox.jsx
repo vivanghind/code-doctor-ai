@@ -5,19 +5,31 @@ import { reviewProject } from "../services/reviewService";
 function UploadBox() {
     const [workspacePath, setWorkspacePath] = useState("");
     const [result, setResult] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [errorMessage, setErrorMessage] = useState("");
 
     const handleReview = async () => {
-        if (!workspacePath) {
-            alert("Enter a workspace ID");
+        if (!workspacePath.trim() || loading) {
             return;
         }
 
+        setLoading(true);
+        setResult(null);
+        setErrorMessage("");
+
         try {
-            const response = await reviewProject(workspacePath);
+            const response = await reviewProject(workspacePath.trim());
+
+            if (!response.success) {
+                throw new Error(response.error || "Review failed.");
+            }
+
             setResult(response);
         } catch (error) {
             console.error(error);
-            alert("Something went wrong.");
+            setErrorMessage(error.message || "Something went wrong.");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -29,22 +41,24 @@ function UploadBox() {
                 type="text"
                 placeholder="Enter Workspace ID"
                 value={workspacePath}
-                onChange={(e) => setWorkspacePath(e.target.value)}
+                onChange={(event) => setWorkspacePath(event.target.value)}
+                disabled={loading}
             />
 
             <br />
             <br />
 
-            <button onClick={handleReview}>
-                Review Project
+            <button
+                type="button"
+                onClick={handleReview}
+                disabled={loading || !workspacePath.trim()}
+            >
+                {loading ? "Reviewing..." : "Review Project"}
             </button>
 
-            <br />
-            <br />
+            {errorMessage && <p>{errorMessage}</p>}
 
-            {result && (
-                <ReviewResult data={result?.data} />
-            )}
+            {result && <ReviewResult data={result.data} />}
         </section>
     );
 }
