@@ -5,3 +5,5 @@ src/workspace/
 server/storage/uploads/
 server/storage/workspace/
 server/storage/storage/
+
+/storage/
