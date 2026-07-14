@@ -1,9 +1,21 @@
 const express = require("express");
+
+const upload = require(
+    "../middleware/upload.middleware"
+);
+
+const {
+    uploadProject,
+} = require(
+    "../controllers/upload.controller"
+);
+
 const router = express.Router();
 
-const upload = require("../middleware/upload.middleware");
-const { uploadProject } = require("../controllers/upload.controller");
-
-router.post("/", upload.single("project"), uploadProject);
+router.post(
+    "/",
+    upload.single("project"),
+    uploadProject
+);
 
 module.exports = router;

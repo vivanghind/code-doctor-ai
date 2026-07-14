@@ -9,11 +9,9 @@ const { prioritize } = require("./priorityEngine.service");
 const buildContext = (projectId) => {
     const projectPath = path.join(
         __dirname,
-        "..",
-        "workspace",
+        "../../storage/workspace",
         projectId
     );
-
     const tree = scanDirectory(projectPath);
 
     const technology = detectTechnology(projectPath);

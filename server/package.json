@@ -4,8 +4,8 @@
   "description": "Backend API for CodeDoctor AI",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon",
+    "start": "node src/server.js"
   },
   "keywords": [
     "node",
