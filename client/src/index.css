@@ -346,3 +346,69 @@ section > p {
     background:#101524;
 
 }
+
+.issue-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 24px 0 30px;
+}
+
+.stat-box {
+    background: #181d31;
+    border: 1px solid #31385c;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.stat-box span {
+    display: block;
+    margin-bottom: 8px;
+    color: #aab0c5;
+    font-size: 14px;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 30px;
+    color: #ffffff;
+}
+
+.critical-stat {
+    border-color: #991b1b;
+}
+
+.critical-stat strong {
+    color: #ef4444;
+}
+
+.high-stat {
+    border-color: #ef4444;
+}
+
+.high-stat strong {
+    color: #ef4444;
+}
+
+.medium-stat {
+    border-color: #f59e0b;
+}
+
+.medium-stat strong {
+    color: #f59e0b;
+}
+
+.low-stat {
+    border-color: #10b981;
+}
+
+.low-stat strong {
+    color: #10b981;
+}
+
+@media (max-width: 700px) {
+    .issue-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

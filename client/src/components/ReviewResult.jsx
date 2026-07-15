@@ -1,26 +1,26 @@
 import ReactMarkdown from "react-markdown";
 import ScoreCard from "./ScoreCard";
 import IssueCard from "./IssueCard";
+import IssueStats from "./IssueStats";
 
 function ReviewResult({ data, meta }) {
-    if (!data) {
-        return null;
-    }
+    if (!data) return null;
 
     const review = data.review;
-
-    // Future JSON fields
     const score = data.score;
     const summary = data.summary;
-    const issues = data.issues;
+    const issues = Array.isArray(data.issues)
+        ? data.issues
+        : [];
 
     return (
         <section className="review-result">
-
             <div className="review-header">
                 <div>
                     <h2>AI Code Review</h2>
-                    <p>Model: {data.model || "Gemini"}</p>
+                    <p>
+                        Model: {data.model || "Gemini"}
+                    </p>
                 </div>
 
                 {meta && (
@@ -28,13 +28,13 @@ function ReviewResult({ data, meta }) {
                         <span>
                             {meta.cacheHit
                                 ? "Loaded from cache"
-                                : `${(meta.totalTime / 1000).toFixed(2)} seconds`}
+                                : `${(
+                                    meta.totalTime / 1000
+                                ).toFixed(2)} seconds`}
                         </span>
                     </div>
                 )}
             </div>
-
-            {/* Future Dashboard */}
 
             <ScoreCard score={score} />
 
@@ -45,31 +45,29 @@ function ReviewResult({ data, meta }) {
                 </div>
             )}
 
-            {issues && issues.length > 0 && (
-                <div className="issues-card">
+            <IssueStats issues={issues} />
 
+            {issues.length > 0 && (
+                <div className="issues-card">
                     <h2>Issues Found</h2>
 
                     {issues.map((issue, index) => (
                         <IssueCard
-                            key={index}
+                            key={`${issue.file}-${issue.line}-${index}`}
                             issue={issue}
                         />
                     ))}
-
                 </div>
             )}
 
-            {/* Current Markdown */}
-
             {review && (
                 <div className="markdown-content">
+                    <h2>Full AI Review</h2>
                     <ReactMarkdown>
                         {review}
                     </ReactMarkdown>
                 </div>
             )}
-
         </section>
     );
 }
