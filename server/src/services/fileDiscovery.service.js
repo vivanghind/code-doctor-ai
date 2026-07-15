@@ -2,19 +2,15 @@ const fs = require("fs");
 const path = require("path");
 
 const IMPORTANT_FILES = [
-
-    // Node / React
     "package.json",
     "package-lock.json",
     "vite.config.js",
     "next.config.js",
     "tsconfig.json",
 
-    // HTML Projects
     "index.html",
     "index.htm",
 
-    // React
     "App.jsx",
     "App.js",
     "App.tsx",
@@ -22,26 +18,21 @@ const IMPORTANT_FILES = [
     "main.js",
     "main.tsx",
 
-    // CSS
     "style.css",
     "index.css",
     "App.css",
 
-    // JavaScript
     "script.js",
     "index.js",
     "server.js",
     "app.js",
 
-    // Documentation
     "README.md",
     "LICENSE",
     ".env.example",
 
-    // Python
     "requirements.txt",
 
-    // Java
     "pom.xml"
 ];
 
@@ -53,32 +44,60 @@ const IGNORE = [
     "coverage"
 ];
 
-function discoverFiles(directory, base = directory, files = []) {
+function discoverFiles(projectPath) {
 
-    const items = fs.readdirSync(directory);
+    const files = [];
 
-    for (const item of items) {
+    let totalFiles = 0;
 
-        if (IGNORE.includes(item))
-            continue;
+    let totalFolders = 0;
 
-        const fullPath = path.join(directory, item);
+    let ignoredFiles = 0;
 
-        const stats = fs.statSync(fullPath);
+    function walk(directory) {
 
-        if (stats.isDirectory()) {
+        const items = fs.readdirSync(directory);
 
-            discoverFiles(fullPath, base, files);
+        for (const item of items) {
 
-        } else {
+            const fullPath = path.join(directory, item);
 
-            if (IMPORTANT_FILES.includes(item)) {
-                console.log("FOUND:", item);
+            if (IGNORE.includes(item)) {
 
-                files.push({
-                    name: item,
-                    relativePath: path.relative(base, fullPath)
-                });
+                ignoredFiles++;
+
+                continue;
+
+            }
+
+            const stats = fs.statSync(fullPath);
+
+            if (stats.isDirectory()) {
+
+                totalFolders++;
+
+                walk(fullPath);
+
+            } else {
+
+                totalFiles++;
+
+                if (IMPORTANT_FILES.includes(item)) {
+
+                    console.log("FOUND:", item);
+
+                    files.push({
+
+                        name: item,
+
+                        relativePath: path.relative(
+                            projectPath,
+                            fullPath
+                        )
+
+                    });
+
+                }
 
             }
 
@@ -86,10 +105,24 @@ function discoverFiles(directory, base = directory, files = []) {
 
     }
 
-    return files;
+    walk(projectPath);
+
+    return {
+
+        files,
+
+        totalFiles,
+
+        totalFolders,
+
+        ignoredFiles
+
+    };
 
 }
 
 module.exports = {
+
     discoverFiles
+
 };

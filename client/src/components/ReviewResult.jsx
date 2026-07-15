@@ -16,6 +16,10 @@ import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
 import DownloadReportButton from "./DownloadReportButton";
 import ResetIssueControls from "./ResetIssueControls";
+import DashboardStats from "./DashboardStats";
+import IssueDistribution from "./IssueDistribution";
+import ProblematicFiles from "./ProblematicFiles";
+import TechnologyStack from "./TechnologyStack";
 
 const SEVERITY_ORDER = {
     critical: 0,
@@ -240,10 +244,25 @@ function ReviewResult({ data, meta }) {
                 issues={issues}
             />
 
+            <DashboardStats
+                score={data.score}
+                totalFiles={data.totalFiles || 0}
+                issues={issues}
+            />
+
             <ScoreCard score={data.score} />
 
             <CategoryScores
                 scores={data.categoryScores}
+            />
+            <IssueDistribution
+                issues={issues}
+            />
+            <ProblematicFiles
+                issues={issues}
+            />
+            <TechnologyStack
+                technology={data.technology || {}}
             />
 
             {data.summary && (

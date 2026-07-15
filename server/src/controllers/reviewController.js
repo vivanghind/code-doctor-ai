@@ -110,12 +110,37 @@ exports.reviewProject = async (req, res) => {
         const aiResponse =
             await aiService.reviewWithAI(prompt);
 
+        const responseData = {
+            ...aiResponse,
+
+            technology:
+                projectContext.technology,
+
+            totalFiles:
+                projectContext.totalFiles,
+
+            totalFolders:
+                projectContext.totalFolders,
+
+            ignoredFiles:
+                projectContext.ignoredFiles,
+
+            linesOfCode:
+                projectContext.linesOfCode,
+
+            totalSize:
+                projectContext.totalSize,
+
+            scanTime:
+                projectContext.scanTime,
+        };
+
         const aiTime =
             Date.now() - aiStartedAt;
 
         reviewCache.set(
             cacheKey,
-            aiResponse
+            responseData
         );
 
         const totalTime =
@@ -130,7 +155,7 @@ exports.reviewProject = async (req, res) => {
 
         return res.json({
             success: true,
-            data: aiResponse,
+            data: responseData,
             meta: {
                 cacheHit: false,
                 contextTime,

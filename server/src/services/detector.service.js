@@ -7,63 +7,165 @@ const detectTechnology = (projectPath) => {
         backend: null,
         language: null,
         buildTool: null,
-        packageManager: null
+        packageManager: null,
     };
 
-    // ---------- package.json ----------
-    const packageJsonPath = path.join(projectPath, "package.json");
+    const hasFile = (file) =>
+        fs.existsSync(path.join(projectPath, file));
+
+    // -------------------------------------------------
+    // package.json
+    // -------------------------------------------------
+
+    const packageJsonPath = path.join(
+        projectPath,
+        "package.json"
+    );
 
     if (fs.existsSync(packageJsonPath)) {
 
         const packageJson = JSON.parse(
-            fs.readFileSync(packageJsonPath, "utf-8")
+            fs.readFileSync(packageJsonPath, "utf8")
         );
 
         const deps = {
-            ...packageJson.dependencies,
-            ...packageJson.devDependencies
+
+            ...(packageJson.dependencies || {}),
+
+            ...(packageJson.devDependencies || {}),
+
         };
 
-        // Frontend
-        if (deps.react) result.frontend = "React";
-        if (deps.vue) result.frontend = "Vue";
-        if (deps.angular) result.frontend = "Angular";
-        if (deps.next) result.frontend = "Next.js";
+        // ---------------- Frontend ----------------
 
-        // Backend
-        if (deps.express) result.backend = "Express";
-        if (deps.nestjs) result.backend = "NestJS";
+        if (deps.react)
+            result.frontend = "React";
 
-        // Language
-        result.language = "JavaScript";
+        else if (deps.vue)
+            result.frontend = "Vue";
 
-        // Package Manager
-        result.packageManager = "npm";
+        else if (deps.angular)
+            result.frontend = "Angular";
+
+        else if (deps.next)
+            result.frontend = "Next.js";
+
+        // ---------------- Backend ----------------
+
+        if (deps.express)
+            result.backend = "Express";
+
+        else if (deps.nestjs)
+            result.backend = "NestJS";
+
+        else if (deps.fastify)
+            result.backend = "Fastify";
+
+        // ---------------- Language ----------------
+
+        if (deps.typescript)
+            result.language = "TypeScript";
+
+        else
+            result.language = "JavaScript";
+
+        // ---------------- Package Manager ----------------
+
+        if (hasFile("pnpm-lock.yaml"))
+            result.packageManager = "pnpm";
+
+        else if (hasFile("yarn.lock"))
+            result.packageManager = "Yarn";
+
+        else
+            result.packageManager = "npm";
     }
 
-    // ---------- Build Tools ----------
-    if (fs.existsSync(path.join(projectPath, "vite.config.js"))) {
+    // -------------------------------------------------
+    // Build Tools
+    // -------------------------------------------------
+
+    if (
+        hasFile("vite.config.js") ||
+        hasFile("vite.config.ts")
+    ) {
         result.buildTool = "Vite";
     }
 
-    if (fs.existsSync(path.join(projectPath, "next.config.js"))) {
+    if (
+        hasFile("webpack.config.js")
+    ) {
+        result.buildTool = "Webpack";
+    }
+
+    if (
+        hasFile("next.config.js")
+    ) {
         result.buildTool = "Next.js";
     }
 
-    // ---------- Java ----------
-    if (fs.existsSync(path.join(projectPath, "pom.xml"))) {
-        result.backend = "Spring Boot";
+    // -------------------------------------------------
+    // Java
+    // -------------------------------------------------
+
+    if (hasFile("pom.xml")) {
+
         result.language = "Java";
+
+        result.backend = "Spring Boot";
+
     }
 
-    // ---------- Python ----------
-    if (fs.existsSync(path.join(projectPath, "requirements.txt"))) {
+    // -------------------------------------------------
+    // Python
+    // -------------------------------------------------
+
+    if (hasFile("requirements.txt")) {
+
         result.language = "Python";
+
+    }
+
+    // -------------------------------------------------
+    // Static HTML Project Detection
+    // -------------------------------------------------
+
+    if (
+        !result.frontend &&
+        hasFile("index.html")
+    ) {
+
+        result.frontend = "HTML";
+
+    }
+
+    if (
+        !result.language &&
+        (
+            hasFile("script.js") ||
+            hasFile("index.js") ||
+            hasFile("main.js")
+        )
+    ) {
+
+        result.language = "JavaScript";
+
+    }
+
+    if (
+        !result.buildTool &&
+        hasFile("index.html")
+    ) {
+
+        result.buildTool = "Static";
+
     }
 
     return result;
 };
 
 module.exports = {
-    detectTechnology
+
+    detectTechnology,
+
 };

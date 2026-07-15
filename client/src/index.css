@@ -1769,3 +1769,362 @@ PROJECT HEALTH CARD — CLEAN U
     }
 
 }
+
+/* =========================================
+   DASHBOARD STATS
+========================================= */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin: 28px 0;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 20px;
+
+    border: 1px solid #31395f;
+    border-radius: 16px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(27,32,56,.96),
+            rgba(18,22,38,.98)
+        );
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        box-shadow .25s ease;
+}
+
+.stat-card::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: linear-gradient(
+        90deg,
+        #7c5cff,
+        #4f7cff
+    );
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+
+    border-color: #7c5cff;
+
+    box-shadow:
+        0 14px 35px rgba(0,0,0,.28);
+}
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+    flex-shrink: 0;
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-content span {
+    color: #8f98b8;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.stat-content strong {
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+@media (max-width:900px){
+
+    .dashboard-stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media (max-width:600px){
+
+    .dashboard-stats{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* =========================================
+   ISSUE DISTRIBUTION
+========================================= */
+
+.issue-distribution-card{
+    margin:32px 0;
+    padding:24px;
+
+    border:1px solid #31395f;
+    border-radius:18px;
+
+    background:linear-gradient(
+        180deg,
+        rgba(28,32,56,.98),
+        rgba(19,22,37,.98)
+    );
+}
+
+.distribution-header{
+    margin-bottom:20px;
+}
+
+.distribution-header h2{
+    color:#fff;
+    font-size:24px;
+    margin-bottom:6px;
+}
+
+.distribution-header p{
+    color:#96a0bf;
+    font-size:14px;
+}
+
+.distribution-content{
+    display:grid;
+    grid-template-columns:1fr 280px;
+    align-items:center;
+    gap:30px;
+}
+
+.issue-legend{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:14px 16px;
+
+    border:1px solid #323a61;
+    border-radius:12px;
+
+    background:#181d31;
+}
+
+.legend-dot{
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    margin-right:12px;
+}
+
+.legend-item span:nth-child(2){
+    flex:1;
+    color:#d8ddf1;
+    margin-left:10px;
+}
+
+.legend-item strong{
+    color:white;
+    font-size:18px;
+}
+
+@media(max-width:900px){
+
+.distribution-content{
+
+grid-template-columns:1fr;
+
+}
+
+}
+
+/* =========================================
+   MOST PROBLEMATIC FILES
+========================================= */
+
+.problematic-files-card {
+    margin: 32px 0;
+    padding: 24px;
+
+    border: 1px solid #31395f;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(28,32,56,.98),
+        rgba(19,22,37,.98)
+    );
+}
+
+.problematic-header {
+    margin-bottom: 20px;
+}
+
+.problematic-header h2 {
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.problematic-header p {
+    color: #95a0c1;
+    font-size: 14px;
+}
+
+.problematic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.problematic-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 16px 18px;
+
+    border: 1px solid #343b61;
+    border-radius: 12px;
+
+    background: #171c30;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+}
+
+.problematic-item:hover {
+    transform: translateY(-2px);
+
+    border-color: #7c5cff;
+
+    background: #1b2037;
+}
+
+.problematic-item strong {
+    color: #ffffff;
+    font-size: 15px;
+
+    word-break: break-word;
+}
+
+.problematic-item span {
+    padding: 6px 12px;
+
+    border-radius: 999px;
+
+    background: rgba(124,92,255,.15);
+
+    color: #bfaeff;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+
+.technology-card {
+    margin: 32px 0;
+    padding: 24px;
+
+    border: 1px solid #31395f;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(28,32,56,.98),
+        rgba(19,22,37,.98)
+    );
+}
+
+.technology-header {
+    margin-bottom: 20px;
+}
+
+.technology-header h2 {
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.technology-header p {
+    color: #95a0c1;
+    font-size: 14px;
+}
+
+.technology-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.technology-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 18px;
+
+    border: 1px solid #343b61;
+    border-radius: 12px;
+
+    background: #171c30;
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+}
+
+.technology-chip:hover {
+    transform: translateY(-2px);
+
+    border-color: #7c5cff;
+
+    background: #1b2037;
+}
+
+.technology-chip span {
+    font-size: 22px;
+}
