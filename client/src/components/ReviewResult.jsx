@@ -11,9 +11,17 @@ import ScoreCard from "./ScoreCard";
 import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
 import IssueSearch from "./IssueSearch";
+import IssueSort from "./IssueSort";
 import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
 import DownloadReportButton from "./DownloadReportButton";
+
+const SEVERITY_ORDER = {
+    critical: 0,
+    high: 1,
+    medium: 2,
+    low: 3,
+};
 
 function ReviewResult({ data, meta }) {
     const [activeFilter, setActiveFilter] =
@@ -22,56 +30,150 @@ function ReviewResult({ data, meta }) {
     const [searchTerm, setSearchTerm] =
         useState("");
 
+    const [sortBy, setSortBy] =
+        useState("severity");
+
     const issues = useMemo(() => {
         return Array.isArray(data?.issues)
             ? data.issues
             : [];
     }, [data?.issues]);
 
-    const filteredIssues = useMemo(() => {
-        const normalizedSearch = searchTerm
-            .trim()
-            .toLowerCase();
-
-        return issues.filter((issue) => {
-            const severity = String(
-                issue?.severity || ""
-            )
+    const filteredAndSortedIssues =
+        useMemo(() => {
+            const normalizedSearch = searchTerm
                 .trim()
                 .toLowerCase();
 
-            const matchesSeverity =
-                activeFilter === "All" ||
-                severity ===
-                activeFilter.toLowerCase();
+            const filtered = issues.filter(
+                (issue) => {
+                    const severity = String(
+                        issue?.severity || ""
+                    )
+                        .trim()
+                        .toLowerCase();
 
-            if (!matchesSeverity) {
-                return false;
-            }
+                    const matchesSeverity =
+                        activeFilter === "All" ||
+                        severity ===
+                        activeFilter.toLowerCase();
 
-            if (!normalizedSearch) {
-                return true;
-            }
+                    if (!matchesSeverity) {
+                        return false;
+                    }
 
-            const searchableContent = [
-                issue?.title,
-                issue?.file,
-                issue?.description,
-            ]
-                .map((value) =>
-                    String(value || "").toLowerCase()
-                )
-                .join(" ");
+                    if (!normalizedSearch) {
+                        return true;
+                    }
 
-            return searchableContent.includes(
-                normalizedSearch
+                    const searchableContent = [
+                        issue?.title,
+                        issue?.file,
+                        issue?.description,
+                        issue?.fix,
+                    ]
+                        .map((value) =>
+                            String(
+                                value || ""
+                            ).toLowerCase()
+                        )
+                        .join(" ");
+
+                    return searchableContent.includes(
+                        normalizedSearch
+                    );
+                }
             );
-        });
-    }, [issues, activeFilter, searchTerm]);
+
+            return [...filtered].sort(
+                (firstIssue, secondIssue) => {
+                    if (sortBy === "file") {
+                        const firstFile = String(
+                            firstIssue?.file || ""
+                        );
+
+                        const secondFile = String(
+                            secondIssue?.file || ""
+                        );
+
+                        return firstFile.localeCompare(
+                            secondFile,
+                            undefined,
+                            {
+                                sensitivity: "base",
+                            }
+                        );
+                    }
+
+                    if (sortBy === "line") {
+                        const firstLine = Number(
+                            firstIssue?.line
+                        );
+
+                        const secondLine = Number(
+                            secondIssue?.line
+                        );
+
+                        const safeFirstLine =
+                            Number.isFinite(
+                                firstLine
+                            ) && firstLine > 0
+                                ? firstLine
+                                : Number.POSITIVE_INFINITY;
+
+                        const safeSecondLine =
+                            Number.isFinite(
+                                secondLine
+                            ) && secondLine > 0
+                                ? secondLine
+                                : Number.POSITIVE_INFINITY;
+
+                        return (
+                            safeFirstLine -
+                            safeSecondLine
+                        );
+                    }
+
+                    const firstSeverity =
+                        String(
+                            firstIssue?.severity ||
+                            ""
+                        )
+                            .trim()
+                            .toLowerCase();
+
+                    const secondSeverity =
+                        String(
+                            secondIssue?.severity ||
+                            ""
+                        )
+                            .trim()
+                            .toLowerCase();
+
+                    const firstRank =
+                        SEVERITY_ORDER[
+                        firstSeverity
+                        ] ?? 4;
+
+                    const secondRank =
+                        SEVERITY_ORDER[
+                        secondSeverity
+                        ] ?? 4;
+
+                    return firstRank - secondRank;
+                }
+            );
+        }, [
+            issues,
+            activeFilter,
+            searchTerm,
+            sortBy,
+        ]);
 
     useEffect(() => {
         setActiveFilter("All");
         setSearchTerm("");
+        setSortBy("severity");
     }, [data]);
 
     if (!data) {
@@ -105,8 +207,11 @@ function ReviewResult({ data, meta }) {
                                 {meta.cacheHit
                                     ? "Loaded from cache"
                                     : `${(
-                                        totalTime / 1000
-                                    ).toFixed(2)} seconds`}
+                                        totalTime /
+                                        1000
+                                    ).toFixed(
+                                        2
+                                    )} seconds`}
                             </span>
                         </div>
                     )}
@@ -145,18 +250,27 @@ function ReviewResult({ data, meta }) {
 
                             <p>
                                 Showing{" "}
-                                {filteredIssues.length} of{" "}
-                                {issues.length} issues
+                                {
+                                    filteredAndSortedIssues.length
+                                }{" "}
+                                of {issues.length} issues
                             </p>
                         </div>
                     </div>
 
                     <IssueSearch
                         searchTerm={searchTerm}
-                        onSearchChange={setSearchTerm}
-                        resultCount={
-                            filteredIssues.length
+                        onSearchChange={
+                            setSearchTerm
                         }
+                        resultCount={
+                            filteredAndSortedIssues.length
+                        }
+                    />
+
+                    <IssueSort
+                        sortBy={sortBy}
+                        onSortChange={setSortBy}
                     />
 
                     <IssueFilter
@@ -168,8 +282,9 @@ function ReviewResult({ data, meta }) {
                     />
 
                     <div className="filtered-issues">
-                        {filteredIssues.length > 0 ? (
-                            filteredIssues.map(
+                        {filteredAndSortedIssues.length >
+                            0 ? (
+                            filteredAndSortedIssues.map(
                                 (issue, index) => (
                                     <IssueCard
                                         key={`${issue.file}-${issue.line}-${index}`}
@@ -184,9 +299,9 @@ function ReviewResult({ data, meta }) {
                                 </h3>
 
                                 <p>
-                                    Try another search term
-                                    or select a different
-                                    severity.
+                                    Try another search
+                                    term or select a
+                                    different severity.
                                 </p>
                             </div>
                         )}
