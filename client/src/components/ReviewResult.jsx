@@ -1,21 +1,58 @@
+import {
+    useEffect,
+    useMemo,
+    useState,
+} from "react";
+
 import ReactMarkdown from "react-markdown";
+
 import ProjectHealth from "./ProjectHealth";
 import ScoreCard from "./ScoreCard";
 import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
+import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
 
 function ReviewResult({ data, meta }) {
-    if (!data) return null;
+    const [activeFilter, setActiveFilter] =
+        useState("All");
 
-    const review = data.review;
-    const score = data.score;
-    const categoryScores = data.categoryScores;
-    const summary = data.summary;
+    const issues = useMemo(() => {
+        return Array.isArray(data?.issues)
+            ? data.issues
+            : [];
+    }, [data?.issues]);
 
-    const issues = Array.isArray(data.issues)
-        ? data.issues
-        : [];
+    const filteredIssues = useMemo(() => {
+        if (activeFilter === "All") {
+            return issues;
+        }
+
+        return issues.filter((issue) => {
+            const severity = String(
+                issue?.severity || ""
+            )
+                .trim()
+                .toLowerCase();
+
+            return (
+                severity ===
+                activeFilter.toLowerCase()
+            );
+        });
+    }, [issues, activeFilter]);
+
+    useEffect(() => {
+        setActiveFilter("All");
+    }, [data]);
+
+    if (!data) {
+        return null;
+    }
+
+    const totalTime = Number(
+        meta?.totalTime || 0
+    );
 
     return (
         <section className="review-result">
@@ -24,7 +61,8 @@ function ReviewResult({ data, meta }) {
                     <h2>AI Code Review</h2>
 
                     <p>
-                        Model: {data.model || "Gemini"}
+                        Model:{" "}
+                        {data.model || "Gemini"}
                     </p>
                 </div>
 
@@ -34,8 +72,7 @@ function ReviewResult({ data, meta }) {
                             {meta.cacheHit
                                 ? "Loaded from cache"
                                 : `${(
-                                    Number(meta.totalTime || 0) /
-                                    1000
+                                    totalTime / 1000
                                 ).toFixed(2)} seconds`}
                         </span>
                     </div>
@@ -43,21 +80,23 @@ function ReviewResult({ data, meta }) {
             </div>
 
             <ProjectHealth
-                score={score}
-                categoryScores={categoryScores}
+                score={data.score}
+                categoryScores={
+                    data.categoryScores
+                }
                 issues={issues}
             />
 
-            <ScoreCard score={score} />
+            <ScoreCard score={data.score} />
 
             <CategoryScores
-                scores={categoryScores}
+                scores={data.categoryScores}
             />
 
-            {summary && (
+            {data.summary && (
                 <div className="summary-card">
                     <h2>Summary</h2>
-                    <p>{summary}</p>
+                    <p>{data.summary}</p>
                 </div>
             )}
 
@@ -65,23 +104,60 @@ function ReviewResult({ data, meta }) {
 
             {issues.length > 0 && (
                 <div className="issues-card">
-                    <h2>Issues Found</h2>
+                    <div className="issues-heading">
+                        <div>
+                            <h2>Issues Found</h2>
 
-                    {issues.map((issue, index) => (
-                        <IssueCard
-                            key={`${issue.file}-${issue.line}-${index}`}
-                            issue={issue}
-                        />
-                    ))}
+                            <p>
+                                Showing{" "}
+                                {filteredIssues.length} of{" "}
+                                {issues.length} issues
+                            </p>
+                        </div>
+                    </div>
+
+                    <IssueFilter
+                        activeFilter={activeFilter}
+                        onFilterChange={
+                            setActiveFilter
+                        }
+                        issues={issues}
+                    />
+
+                    <div className="filtered-issues">
+                        {filteredIssues.length > 0 ? (
+                            filteredIssues.map(
+                                (issue, index) => (
+                                    <IssueCard
+                                        key={`${issue.file}-${issue.line}-${index}`}
+                                        issue={issue}
+                                    />
+                                )
+                            )
+                        ) : (
+                            <div className="no-filtered-issues">
+                                <h3>
+                                    No {activeFilter}{" "}
+                                    issues
+                                </h3>
+
+                                <p>
+                                    This project has no
+                                    issues matching the
+                                    selected severity.
+                                </p>
+                            </div>
+                        )}
+                    </div>
                 </div>
             )}
 
-            {review && (
+            {data.review && (
                 <div className="markdown-content">
                     <h2>Full AI Review</h2>
 
                     <ReactMarkdown>
-                        {review}
+                        {data.review}
                     </ReactMarkdown>
                 </div>
             )}
