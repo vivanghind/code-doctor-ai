@@ -1,4 +1,5 @@
 import ReactMarkdown from "react-markdown";
+import ProjectHealth from "./ProjectHealth";
 import ScoreCard from "./ScoreCard";
 import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
@@ -33,12 +34,19 @@ function ReviewResult({ data, meta }) {
                             {meta.cacheHit
                                 ? "Loaded from cache"
                                 : `${(
-                                    meta.totalTime / 1000
+                                    Number(meta.totalTime || 0) /
+                                    1000
                                 ).toFixed(2)} seconds`}
                         </span>
                     </div>
                 )}
             </div>
+
+            <ProjectHealth
+                score={score}
+                categoryScores={categoryScores}
+                issues={issues}
+            />
 
             <ScoreCard score={score} />
 
