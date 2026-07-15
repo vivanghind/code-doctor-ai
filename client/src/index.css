@@ -874,3 +874,103 @@ PROJECT HEALTH CARD — CLEAN U
         grid-template-columns: 1fr;
     }
 }   
+
+/* ================================
+   REVIEW HEADER ACTIONS
+================================ */
+
+.review-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.download-report-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid rgba(124, 92, 255, 0.65);
+    border-radius: 11px;
+    background: linear-gradient(
+        135deg,
+        #7557ff,
+        #4f7cff
+    );
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow:
+        0 8px 22px rgba(91, 70, 255, 0.28);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        filter 0.2s ease;
+}
+
+.download-report-button::before {
+    content: "↓";
+    margin-right: 8px;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.download-report-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow:
+        0 12px 28px rgba(91, 70, 255, 0.38);
+}
+
+.download-report-button:active {
+    transform: translateY(0);
+}
+
+.download-report-button:focus-visible {
+    outline: 3px solid rgba(124, 92, 255, 0.3);
+    outline-offset: 3px;
+}
+
+.download-report-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+}
+
+.review-header-actions .review-meta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 9px 13px;
+    border: 1px solid #343b5d;
+    border-radius: 11px;
+    background: rgba(15, 19, 34, 0.75);
+}
+
+.review-header-actions .review-meta span {
+    color: #aeb4cc;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+@media (max-width: 650px) {
+    .review-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-header-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+
+    .download-report-button {
+        flex: 1;
+    }
+}

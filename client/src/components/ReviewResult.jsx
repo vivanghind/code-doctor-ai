@@ -12,6 +12,7 @@ import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
 import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
+import DownloadReportButton from "./DownloadReportButton";
 
 function ReviewResult({ data, meta }) {
     const [activeFilter, setActiveFilter] =
@@ -66,17 +67,23 @@ function ReviewResult({ data, meta }) {
                     </p>
                 </div>
 
-                {meta && (
-                    <div className="review-meta">
-                        <span>
-                            {meta.cacheHit
-                                ? "Loaded from cache"
-                                : `${(
-                                    totalTime / 1000
-                                ).toFixed(2)} seconds`}
-                        </span>
-                    </div>
-                )}
+                <div className="review-header-actions">
+                    <DownloadReportButton
+                        data={data}
+                    />
+
+                    {meta && (
+                        <div className="review-meta">
+                            <span>
+                                {meta.cacheHit
+                                    ? "Loaded from cache"
+                                    : `${(
+                                        totalTime / 1000
+                                    ).toFixed(2)} seconds`}
+                            </span>
+                        </div>
+                    )}
+                </div>
             </div>
 
             <ProjectHealth
