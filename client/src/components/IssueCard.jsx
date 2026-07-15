@@ -1,3 +1,5 @@
+import CopyFixButton from "./CopyFixButton";
+
 function IssueCard({ issue }) {
     const severityStyles = {
         critical: {
@@ -30,33 +32,40 @@ function IssueCard({ issue }) {
     const lineNumber = Number(issue?.line);
 
     return (
-        <div className="issue-card">
-            <span
-                className="severity-badge"
-                style={{
-                    backgroundColor: severity.color,
-                }}
-            >
-                {severity.label}
-            </span>
+        <article className="issue-card">
+            <div className="issue-card-header">
+                <span
+                    className="severity-badge"
+                    style={{
+                        backgroundColor: severity.color,
+                    }}
+                >
+                    {severity.label}
+                </span>
+
+                <CopyFixButton issue={issue} />
+            </div>
 
             <h3>
                 {issue?.title || "Untitled issue"}
             </h3>
 
-            <p>
-                📄 {issue?.file || "Unknown file"}
-            </p>
+            <div className="issue-location">
+                <p>
+                    📄{" "}
+                    {issue?.file || "Unknown file"}
+                </p>
 
-            <p>
-                📍{" "}
-                {Number.isFinite(lineNumber) &&
-                    lineNumber > 0
-                    ? `Line ${lineNumber}`
-                    : "Line not specified"}
-            </p>
+                <p>
+                    📍{" "}
+                    {Number.isFinite(lineNumber) &&
+                        lineNumber > 0
+                        ? `Line ${lineNumber}`
+                        : "Line not specified"}
+                </p>
+            </div>
 
-            <p>
+            <p className="issue-description">
                 {issue?.description ||
                     "No description provided."}
             </p>
@@ -69,7 +78,7 @@ function IssueCard({ issue }) {
                         "No suggested fix provided."}
                 </p>
             </div>
-        </div>
+        </article>
     );
 }
 

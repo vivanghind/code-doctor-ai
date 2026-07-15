@@ -974,3 +974,105 @@ PROJECT HEALTH CARD — CLEAN U
         flex: 1;
     }
 }
+
+/* ================================
+   COPY FIX PROMPT BUTTON
+================================ */
+
+.issue-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.copy-fix-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 1px solid rgba(124, 92, 255, 0.55);
+    border-radius: 9px;
+    background: rgba(124, 92, 255, 0.1);
+    color: #b8adff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.copy-fix-button::before {
+    content: "⧉";
+    margin-right: 7px;
+    font-size: 15px;
+}
+
+.copy-fix-button:hover {
+    transform: translateY(-2px);
+    border-color: #7c5cff;
+    background: rgba(124, 92, 255, 0.18);
+    color: #ffffff;
+}
+
+.copy-fix-button:active {
+    transform: translateY(0);
+}
+
+.copy-fix-button:focus-visible {
+    outline: 3px solid rgba(124, 92, 255, 0.25);
+    outline-offset: 3px;
+}
+
+.copy-fix-button.copied {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: rgba(16, 185, 129, 0.12);
+    color: #6ee7b7;
+}
+
+.copy-fix-button.copied::before {
+    content: "✓";
+}
+
+.copy-fix-button.error {
+    border-color: rgba(239, 68, 68, 0.55);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+}
+
+.copy-fix-button.error::before {
+    content: "!";
+}
+
+.issue-location {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin: 10px 0 14px;
+}
+
+.issue-location p {
+    margin: 0;
+    color: #aeb4cc;
+    font-size: 13px;
+}
+
+.issue-description {
+    line-height: 1.7;
+}
+
+@media (max-width: 560px) {
+    .issue-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .copy-fix-button {
+        width: 100%;
+    }
+}
