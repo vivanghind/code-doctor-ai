@@ -15,6 +15,7 @@ import IssueSort from "./IssueSort";
 import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
 import DownloadReportButton from "./DownloadReportButton";
+import ResetIssueControls from "./ResetIssueControls";
 
 const SEVERITY_ORDER = {
     critical: 0,
@@ -33,6 +34,9 @@ function ReviewResult({ data, meta }) {
     const [sortBy, setSortBy] =
         useState("severity");
 
+    const [sortDirection, setSortDirection] =
+        useState("asc");
+
     const issues = useMemo(() => {
         return Array.isArray(data?.issues)
             ? data.issues
@@ -45,7 +49,7 @@ function ReviewResult({ data, meta }) {
                 .trim()
                 .toLowerCase();
 
-            const filtered = issues.filter(
+            const filteredIssues = issues.filter(
                 (issue) => {
                     const severity = String(
                         issue?.severity || ""
@@ -85,27 +89,28 @@ function ReviewResult({ data, meta }) {
                 }
             );
 
-            return [...filtered].sort(
+            return [...filteredIssues].sort(
                 (firstIssue, secondIssue) => {
+                    let comparison = 0;
+
                     if (sortBy === "file") {
                         const firstFile = String(
                             firstIssue?.file || ""
-                        );
+                        ).trim();
 
                         const secondFile = String(
                             secondIssue?.file || ""
-                        );
+                        ).trim();
 
-                        return firstFile.localeCompare(
-                            secondFile,
-                            undefined,
-                            {
-                                sensitivity: "base",
-                            }
-                        );
-                    }
-
-                    if (sortBy === "line") {
+                        comparison =
+                            firstFile.localeCompare(
+                                secondFile,
+                                undefined,
+                                {
+                                    sensitivity: "base",
+                                }
+                            );
+                    } else if (sortBy === "line") {
                         const firstLine = Number(
                             firstIssue?.line
                         );
@@ -115,52 +120,52 @@ function ReviewResult({ data, meta }) {
                         );
 
                         const safeFirstLine =
-                            Number.isFinite(
-                                firstLine
-                            ) && firstLine > 0
+                            Number.isFinite(firstLine) &&
+                                firstLine > 0
                                 ? firstLine
                                 : Number.POSITIVE_INFINITY;
 
                         const safeSecondLine =
-                            Number.isFinite(
-                                secondLine
-                            ) && secondLine > 0
+                            Number.isFinite(secondLine) &&
+                                secondLine > 0
                                 ? secondLine
                                 : Number.POSITIVE_INFINITY;
 
-                        return (
+                        comparison =
                             safeFirstLine -
-                            safeSecondLine
-                        );
+                            safeSecondLine;
+                    } else {
+                        const firstSeverity =
+                            String(
+                                firstIssue?.severity || ""
+                            )
+                                .trim()
+                                .toLowerCase();
+
+                        const secondSeverity =
+                            String(
+                                secondIssue?.severity || ""
+                            )
+                                .trim()
+                                .toLowerCase();
+
+                        const firstRank =
+                            SEVERITY_ORDER[
+                            firstSeverity
+                            ] ?? 4;
+
+                        const secondRank =
+                            SEVERITY_ORDER[
+                            secondSeverity
+                            ] ?? 4;
+
+                        comparison =
+                            firstRank - secondRank;
                     }
 
-                    const firstSeverity =
-                        String(
-                            firstIssue?.severity ||
-                            ""
-                        )
-                            .trim()
-                            .toLowerCase();
-
-                    const secondSeverity =
-                        String(
-                            secondIssue?.severity ||
-                            ""
-                        )
-                            .trim()
-                            .toLowerCase();
-
-                    const firstRank =
-                        SEVERITY_ORDER[
-                        firstSeverity
-                        ] ?? 4;
-
-                    const secondRank =
-                        SEVERITY_ORDER[
-                        secondSeverity
-                        ] ?? 4;
-
-                    return firstRank - secondRank;
+                    return sortDirection === "asc"
+                        ? comparison
+                        : -comparison;
                 }
             );
         }, [
@@ -168,12 +173,24 @@ function ReviewResult({ data, meta }) {
             activeFilter,
             searchTerm,
             sortBy,
+            sortDirection,
         ]);
 
-    useEffect(() => {
+    const handleResetControls = () => {
         setActiveFilter("All");
         setSearchTerm("");
         setSortBy("severity");
+        setSortDirection("asc");
+    };
+
+    const controlsAreDefault =
+        activeFilter === "All" &&
+        searchTerm === "" &&
+        sortBy === "severity" &&
+        sortDirection === "asc";
+
+    useEffect(() => {
+        handleResetControls();
     }, [data]);
 
     if (!data) {
@@ -207,11 +224,8 @@ function ReviewResult({ data, meta }) {
                                 {meta.cacheHit
                                     ? "Loaded from cache"
                                     : `${(
-                                        totalTime /
-                                        1000
-                                    ).toFixed(
-                                        2
-                                    )} seconds`}
+                                        totalTime / 1000
+                                    ).toFixed(2)} seconds`}
                             </span>
                         </div>
                     )}
@@ -235,7 +249,6 @@ function ReviewResult({ data, meta }) {
             {data.summary && (
                 <div className="summary-card">
                     <h2>Summary</h2>
-
                     <p>{data.summary}</p>
                 </div>
             )}
@@ -256,6 +269,15 @@ function ReviewResult({ data, meta }) {
                                 of {issues.length} issues
                             </p>
                         </div>
+
+                        <ResetIssueControls
+                            onReset={
+                                handleResetControls
+                            }
+                            disabled={
+                                controlsAreDefault
+                            }
+                        />
                     </div>
 
                     <IssueSearch
@@ -271,6 +293,12 @@ function ReviewResult({ data, meta }) {
                     <IssueSort
                         sortBy={sortBy}
                         onSortChange={setSortBy}
+                        sortDirection={
+                            sortDirection
+                        }
+                        onDirectionChange={
+                            setSortDirection
+                        }
                     />
 
                     <IssueFilter
@@ -285,9 +313,9 @@ function ReviewResult({ data, meta }) {
                         {filteredAndSortedIssues.length >
                             0 ? (
                             filteredAndSortedIssues.map(
-                                (issue, index) => (
+                                (issue) => (
                                     <IssueCard
-                                        key={`${issue.file}-${issue.line}-${index}`}
+                                        key={`${issue.file}-${issue.line}-${issue.title}-${issue.severity}`}
                                         issue={issue}
                                     />
                                 )

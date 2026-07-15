@@ -1605,3 +1605,167 @@ PROJECT HEALTH CARD — CLEAN U
         width: 100%;
     }
 }
+
+/* ================================
+   ISSUE SORT DIRECTION
+================================ */
+
+.review-result .issue-sort {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin: 0 0 14px;
+}
+
+.review-result .issue-sort-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.review-result .sort-direction-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-width: 120px;
+    height: 40px;
+    padding: 0 13px;
+
+    border: 1px solid #394163;
+    border-radius: 10px;
+
+    background: #151a2d;
+    color: #c1c7dc;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.review-result .sort-direction-button span {
+    color: #a996ff;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.review-result .sort-direction-button:hover {
+    transform: translateY(-1px);
+    border-color: #7562e7;
+    background: #1a2037;
+    color: #ffffff;
+}
+
+.review-result .sort-direction-button:active {
+    transform: translateY(0);
+}
+
+.review-result .sort-direction-button:focus-visible {
+    outline: none;
+    border-color: #7c5cff;
+    box-shadow:
+        0 0 0 3px rgba(124, 92, 255, 0.16);
+}
+
+@media (max-width: 650px) {
+    .review-result .issue-sort {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .review-result .issue-sort-controls {
+        width: 100%;
+        flex-direction: column;
+    }
+
+    .review-result .issue-sort select,
+    .review-result .sort-direction-button {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   RESET CONTROLS BUTTON
+========================================= */
+
+.review-result .reset-issue-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    height: 40px;
+    padding: 0 14px;
+
+    border: 1px solid #394163;
+    border-radius: 10px;
+
+    background: #151a2d;
+    color: #c8d0e6;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform .2s ease,
+        border-color .2s ease,
+        background .2s ease,
+        color .2s ease,
+        box-shadow .2s ease;
+}
+
+.review-result .reset-issue-controls span {
+    font-size: 16px;
+    color: #8b78ff;
+    transition: transform .3s ease;
+}
+
+.review-result .reset-issue-controls:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #7c5cff;
+    background: #1a2038;
+    color: #ffffff;
+    box-shadow: 0 8px 22px rgba(124,92,255,.18);
+}
+
+.review-result .reset-issue-controls:hover:not(:disabled) span {
+    transform: rotate(-180deg);
+}
+
+.review-result .reset-issue-controls:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.review-result .reset-issue-controls:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (max-width:650px) {
+
+    .review-result .issues-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .review-result .reset-issue-controls {
+        width: 100%;
+        justify-content: center;
+    }
+
+}
