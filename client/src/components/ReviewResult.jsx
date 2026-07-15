@@ -10,6 +10,7 @@ import ProjectHealth from "./ProjectHealth";
 import ScoreCard from "./ScoreCard";
 import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
+import IssueSearch from "./IssueSearch";
 import IssueFilter from "./IssueFilter";
 import IssueCard from "./IssueCard";
 import DownloadReportButton from "./DownloadReportButton";
@@ -18,6 +19,9 @@ function ReviewResult({ data, meta }) {
     const [activeFilter, setActiveFilter] =
         useState("All");
 
+    const [searchTerm, setSearchTerm] =
+        useState("");
+
     const issues = useMemo(() => {
         return Array.isArray(data?.issues)
             ? data.issues
@@ -25,9 +29,9 @@ function ReviewResult({ data, meta }) {
     }, [data?.issues]);
 
     const filteredIssues = useMemo(() => {
-        if (activeFilter === "All") {
-            return issues;
-        }
+        const normalizedSearch = searchTerm
+            .trim()
+            .toLowerCase();
 
         return issues.filter((issue) => {
             const severity = String(
@@ -36,15 +40,38 @@ function ReviewResult({ data, meta }) {
                 .trim()
                 .toLowerCase();
 
-            return (
+            const matchesSeverity =
+                activeFilter === "All" ||
                 severity ===
-                activeFilter.toLowerCase()
+                activeFilter.toLowerCase();
+
+            if (!matchesSeverity) {
+                return false;
+            }
+
+            if (!normalizedSearch) {
+                return true;
+            }
+
+            const searchableContent = [
+                issue?.title,
+                issue?.file,
+                issue?.description,
+            ]
+                .map((value) =>
+                    String(value || "").toLowerCase()
+                )
+                .join(" ");
+
+            return searchableContent.includes(
+                normalizedSearch
             );
         });
-    }, [issues, activeFilter]);
+    }, [issues, activeFilter, searchTerm]);
 
     useEffect(() => {
         setActiveFilter("All");
+        setSearchTerm("");
     }, [data]);
 
     if (!data) {
@@ -103,6 +130,7 @@ function ReviewResult({ data, meta }) {
             {data.summary && (
                 <div className="summary-card">
                     <h2>Summary</h2>
+
                     <p>{data.summary}</p>
                 </div>
             )}
@@ -122,6 +150,14 @@ function ReviewResult({ data, meta }) {
                             </p>
                         </div>
                     </div>
+
+                    <IssueSearch
+                        searchTerm={searchTerm}
+                        onSearchChange={setSearchTerm}
+                        resultCount={
+                            filteredIssues.length
+                        }
+                    />
 
                     <IssueFilter
                         activeFilter={activeFilter}
@@ -144,14 +180,13 @@ function ReviewResult({ data, meta }) {
                         ) : (
                             <div className="no-filtered-issues">
                                 <h3>
-                                    No {activeFilter}{" "}
-                                    issues
+                                    No matching issues
                                 </h3>
 
                                 <p>
-                                    This project has no
-                                    issues matching the
-                                    selected severity.
+                                    Try another search term
+                                    or select a different
+                                    severity.
                                 </p>
                             </div>
                         )}

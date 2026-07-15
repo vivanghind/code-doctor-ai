@@ -1076,3 +1076,437 @@ PROJECT HEALTH CARD — CLEAN U
         width: 100%;
     }
 }
+
+/* ================================
+   ISSUE SEARCH
+================================ */
+
+.issue-search {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.issue-search-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.issue-search-input-wrapper input {
+    width: 100%;
+    min-height: 46px;
+    box-sizing: border-box;
+    padding: 11px 44px;
+    border: 1px solid #353c60;
+    border-radius: 12px;
+    outline: none;
+    background: rgba(15, 19, 34, 0.9);
+    color: #ffffff;
+    font-size: 14px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+.issue-search-input-wrapper input::placeholder {
+    color: #777f9e;
+}
+
+.issue-search-input-wrapper input:hover {
+    border-color: #4b537c;
+}
+
+.issue-search-input-wrapper input:focus {
+    border-color: #7c5cff;
+    background: rgba(18, 23, 42, 0.98);
+    box-shadow:
+        0 0 0 3px rgba(124, 92, 255, 0.15);
+}
+
+.issue-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    z-index: 1;
+    color: #9299b7;
+    font-size: 21px;
+    line-height: 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.issue-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 27px;
+    height: 27px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    color: #aeb4cc;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.issue-search-clear:hover {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+}
+
+.issue-search-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 82px;
+    min-height: 42px;
+    padding: 0 13px;
+    border: 1px solid #353c60;
+    border-radius: 11px;
+    background: rgba(15, 19, 34, 0.75);
+    color: #aeb4cc;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .issue-search {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .issue-search-count {
+        width: fit-content;
+        min-height: 34px;
+    }
+}
+
+/* =========================================
+   ISSUES TOOLBAR — UI/UX POLISH
+========================================= */
+
+.review-result .issues-card {
+    margin-top: 26px;
+}
+
+.review-result .issues-heading {
+    margin-bottom: 16px;
+}
+
+.review-result .issues-heading h2 {
+    margin: 0 0 5px;
+    font-size: 22px;
+}
+
+.review-result .issues-heading p {
+    margin: 0;
+    color: #8f97b3;
+    font-size: 12px;
+}
+
+/* Search row */
+
+.review-result .issue-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.review-result .issue-search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.review-result .issue-search-input-wrapper input {
+    width: 100%;
+    height: 48px;
+    padding: 0 48px 0 44px;
+    box-sizing: border-box;
+
+    border: 1px solid #394163;
+    border-radius: 12px;
+    outline: none;
+
+    background: #111626;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.review-result
+    .issue-search-input-wrapper
+    input::placeholder {
+    color: #737c9d;
+}
+
+.review-result
+    .issue-search-input-wrapper
+    input:hover {
+    border-color: #505a84;
+}
+
+.review-result
+    .issue-search-input-wrapper
+    input:focus {
+    border-color: #7c5cff;
+    background: #151a2d;
+    box-shadow:
+        0 0 0 3px rgba(124, 92, 255, 0.14);
+}
+
+/* Search icon */
+
+.review-result .issue-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #929aba;
+    font-size: 19px;
+    line-height: 1;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Single clear button */
+
+.review-result .issue-search-clear {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.07);
+    color: #aeb5cd;
+
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.review-result .issue-search-clear:hover {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+}
+
+/* Result counter */
+
+.review-result .issue-search-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 82px;
+    height: 48px;
+    padding: 0 14px;
+    box-sizing: border-box;
+
+    border: 1px solid #394163;
+    border-radius: 12px;
+
+    background: #111626;
+    color: #b7bed5;
+
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Filter row */
+
+.review-result .issue-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    margin: 0 0 22px;
+    padding: 10px;
+
+    border: 1px solid #303756;
+    border-radius: 12px;
+
+    background: rgba(13, 17, 31, 0.65);
+}
+
+.review-result .issue-filter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 38px;
+    padding: 8px 13px;
+
+    border: 1px solid #343c5f;
+    border-radius: 9px;
+
+    background: #171c30;
+    color: #aeb5ce;
+
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.review-result .issue-filter-button:hover {
+    transform: translateY(-1px);
+    border-color: #6958df;
+    color: #ffffff;
+}
+
+.review-result .issue-filter-button.active {
+    border-color: transparent;
+    background: linear-gradient(
+        135deg,
+        #7657ff,
+        #4f7cff
+    );
+    color: #ffffff;
+
+    box-shadow:
+        0 7px 18px rgba(91, 70, 255, 0.3);
+}
+
+.review-result .issue-filter-button span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.09);
+    color: inherit;
+
+    font-size: 10px;
+}
+
+.review-result
+    .issue-filter-button.active
+    span {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .review-result .issue-search {
+        grid-template-columns: 1fr;
+    }
+
+    .review-result .issue-search-count {
+        width: fit-content;
+        height: 36px;
+    }
+
+    .review-result .issue-filter {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .review-result .issue-filter-button {
+        justify-content: space-between;
+    }
+}
+
+/* FINAL CLEAR BUTTON FIX */
+
+.review-result .issue-search-input-wrapper {
+    position: relative;
+}
+
+.review-result .issue-search-input-wrapper input {
+    padding-right: 78px;
+}
+
+.review-result button.issue-search-clear {
+    all: unset;
+
+    position: absolute;
+    top: 50%;
+    right: 13px;
+    z-index: 5;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 8px;
+    border-radius: 7px;
+
+    color: #9ca6c7;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+
+    cursor: pointer;
+    transform: translateY(-50%);
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+.review-result button.issue-search-clear:hover {
+    color: #c4baff;
+    background-color: rgba(124, 92, 255, 0.12);
+}
+
+.review-result button.issue-search-clear:focus-visible {
+    outline: 2px solid rgba(124, 92, 255, 0.55);
+    outline-offset: 2px;
+}
