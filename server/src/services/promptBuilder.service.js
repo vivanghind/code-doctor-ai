@@ -20,13 +20,13 @@ const buildPrompt = (projectContext) => {
     // Show only files that were actually read
     const fileContents = files
         .filter(file => file.content)
-        .slice(0, 15)
+        .slice(0, 8)
         .map(file => `
 ========================================
 File: ${file.path}
 ========================================
 
-${file.content}
+${file.content.substring(0, 3000)}
 `)
         .join("\n");
 
@@ -35,31 +35,23 @@ You are a Principal Software Architect and Senior Code Reviewer.
 
 Analyze the following software project.
 
-Return your answer ONLY in Markdown.
+Analyze the software project carefully.
 
-Your report MUST contain the following sections:
+Return ONLY valid JSON.
 
-# Overall Score (out of 10)
+Do NOT return Markdown.
 
-# Project Summary
+Do NOT wrap the JSON inside triple backticks.
 
-# Technology Stack
+The JSON must follow the response schema exactly.
 
-# Architecture Review
+Limit yourself to:
 
-# Code Quality
+• Maximum 8 issues
+• Summary under 150 words
+• Review under 300 words
 
-# Security Issues
-
-# Performance Issues
-
-# Best Practices
-
-# Bugs / Risks
-
-# Suggested Improvements
-
-# Conclusion
+Do not include any extra fields.
 
 ====================================================
 
