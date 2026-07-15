@@ -1,14 +1,17 @@
 import ReactMarkdown from "react-markdown";
 import ScoreCard from "./ScoreCard";
-import IssueCard from "./IssueCard";
+import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
+import IssueCard from "./IssueCard";
 
 function ReviewResult({ data, meta }) {
     if (!data) return null;
 
     const review = data.review;
     const score = data.score;
+    const categoryScores = data.categoryScores;
     const summary = data.summary;
+
     const issues = Array.isArray(data.issues)
         ? data.issues
         : [];
@@ -18,6 +21,7 @@ function ReviewResult({ data, meta }) {
             <div className="review-header">
                 <div>
                     <h2>AI Code Review</h2>
+
                     <p>
                         Model: {data.model || "Gemini"}
                     </p>
@@ -37,6 +41,10 @@ function ReviewResult({ data, meta }) {
             </div>
 
             <ScoreCard score={score} />
+
+            <CategoryScores
+                scores={categoryScores}
+            />
 
             {summary && (
                 <div className="summary-card">
@@ -63,6 +71,7 @@ function ReviewResult({ data, meta }) {
             {review && (
                 <div className="markdown-content">
                     <h2>Full AI Review</h2>
+
                     <ReactMarkdown>
                         {review}
                     </ReactMarkdown>

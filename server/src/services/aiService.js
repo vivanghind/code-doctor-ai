@@ -13,10 +13,6 @@ const PRIMARY_MODEL =
 const FALLBACK_MODEL =
     process.env.AI_FALLBACK_MODEL || "gemini-3.5-flash";
 
-/**
- * Converts scores such as 75 into 7.5 and ensures
- * the final score remains between 0 and 10.
- */
 const normalizeScore = (value) => {
     let score = Number(value);
 
@@ -24,19 +20,45 @@ const normalizeScore = (value) => {
         return 0;
     }
 
+    // Convert values such as 75 into 7.5.
     if (score > 10 && score <= 100) {
-        score = score / 10;
+        score /= 10;
     }
 
-    return Math.round(
-        Math.max(0, Math.min(10, score)) * 10
-    ) / 10;
+    score = Math.max(0, Math.min(10, score));
+
+    return Math.round(score * 10) / 10;
 };
 
-/**
- * Makes sure every issue contains safe values
- * before it is sent to the frontend.
- */
+const normalizeCategoryScores = (scores) => {
+    const safeScores =
+        scores && typeof scores === "object"
+            ? scores
+            : {};
+
+    return {
+        security: normalizeScore(
+            safeScores.security
+        ),
+
+        performance: normalizeScore(
+            safeScores.performance
+        ),
+
+        codeQuality: normalizeScore(
+            safeScores.codeQuality
+        ),
+
+        architecture: normalizeScore(
+            safeScores.architecture
+        ),
+
+        maintainability: normalizeScore(
+            safeScores.maintainability
+        ),
+    };
+};
+
 const normalizeIssues = (issues) => {
     if (!Array.isArray(issues)) {
         return [];
@@ -77,15 +99,21 @@ const normalizeIssues = (issues) => {
 
 const reviewWithAI = async (prompt) => {
     if (!process.env.GEMINI_API_KEY) {
-        throw new Error("GEMINI_API_KEY is missing.");
+        throw new Error(
+            "GEMINI_API_KEY is missing."
+        );
     }
 
     if (!prompt || typeof prompt !== "string") {
-        throw new Error("A valid prompt is required.");
+        throw new Error(
+            "A valid prompt is required."
+        );
     }
 
-    // Only one primary request and one fallback request.
-    const models = [PRIMARY_MODEL, FALLBACK_MODEL];
+    const models = [
+        PRIMARY_MODEL,
+        FALLBACK_MODEL,
+    ];
 
     let lastError;
 
@@ -114,6 +142,7 @@ const reviewWithAI = async (prompt) => {
 
                             required: [
                                 "score",
+                                "categoryScores",
                                 "summary",
                                 "issues",
                                 "review",
@@ -122,6 +151,40 @@ const reviewWithAI = async (prompt) => {
                             properties: {
                                 score: {
                                     type: "NUMBER",
+                                },
+
+                                categoryScores: {
+                                    type: "OBJECT",
+
+                                    required: [
+                                        "security",
+                                        "performance",
+                                        "codeQuality",
+                                        "architecture",
+                                        "maintainability",
+                                    ],
+
+                                    properties: {
+                                        security: {
+                                            type: "NUMBER",
+                                        },
+
+                                        performance: {
+                                            type: "NUMBER",
+                                        },
+
+                                        codeQuality: {
+                                            type: "NUMBER",
+                                        },
+
+                                        architecture: {
+                                            type: "NUMBER",
+                                        },
+
+                                        maintainability: {
+                                            type: "NUMBER",
+                                        },
+                                    },
                                 },
 
                                 summary: {
@@ -195,7 +258,9 @@ const reviewWithAI = async (prompt) => {
             try {
                 parsed = JSON.parse(response.text);
             } catch (parseError) {
-                parseError.code = "INVALID_AI_JSON";
+                parseError.code =
+                    "INVALID_AI_JSON";
+
                 throw parseError;
             }
 
@@ -203,17 +268,28 @@ const reviewWithAI = async (prompt) => {
                 success: true,
                 model,
 
-                score: normalizeScore(parsed.score),
+                score: normalizeScore(
+                    parsed.score
+                ),
+
+                categoryScores:
+                    normalizeCategoryScores(
+                        parsed.categoryScores
+                    ),
 
                 summary:
-                    typeof parsed.summary === "string"
+                    typeof parsed.summary ===
+                        "string"
                         ? parsed.summary
                         : "No summary provided.",
 
-                issues: normalizeIssues(parsed.issues),
+                issues: normalizeIssues(
+                    parsed.issues
+                ),
 
                 review:
-                    typeof parsed.review === "string"
+                    typeof parsed.review ===
+                        "string"
                         ? parsed.review
                         : "",
             };
@@ -247,14 +323,17 @@ const reviewWithAI = async (prompt) => {
         );
     }
 
-    if (lastError?.code === "INVALID_AI_JSON") {
+    if (
+        lastError?.code === "INVALID_AI_JSON"
+    ) {
         throw new Error(
             "Gemini returned an incomplete JSON response. Please try reviewing the project again."
         );
     }
 
     throw new Error(
-        lastError?.message || "AI review failed."
+        lastError?.message ||
+        "AI review failed."
     );
 };
 

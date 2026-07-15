@@ -2,56 +2,107 @@ const buildPrompt = (projectContext) => {
     const {
         projectId,
         tree,
-        technology,
-        importantFiles,
-        files
+        technology = {},
+        importantFiles = [],
+        files = [],
     } = projectContext;
 
-    // Limit project tree size
-    const projectStructure = JSON.stringify(tree, null, 2)
-        .substring(0, 5000);
+    const projectStructure = JSON.stringify(
+        tree,
+        null,
+        2
+    ).substring(0, 4000);
 
-    // Show only first 20 important files
     const importantFilesList = importantFiles
         .slice(0, 20)
-        .map(file => `- ${file.relativePath}`)
+        .map((file) => `- ${file.relativePath}`)
         .join("\n");
 
-    // Show only files that were actually read
     const fileContents = files
-        .filter(file => file.content)
+        .filter(
+            (file) =>
+                typeof file.content === "string" &&
+                file.content.trim()
+        )
         .slice(0, 8)
-        .map(file => `
+        .map(
+            (file) => `
 ========================================
 File: ${file.path}
 ========================================
 
 ${file.content.substring(0, 3000)}
-`)
+`
+        )
         .join("\n");
 
     return `
-You are a Principal Software Architect and Senior Code Reviewer.
+You are a Principal Software Architect, Security Engineer, and Senior Code Reviewer.
 
-Analyze the following software project.
+Analyze only the project information and source code provided below.
 
-Analyze the software project carefully.
+The API already enforces a JSON response schema. Follow that schema exactly.
 
-Return ONLY valid JSON.
+SCORING RULES
 
-Do NOT return Markdown.
+The overall score and every category score must be a number between 0.0 and 10.0.
 
-Do NOT wrap the JSON inside triple backticks.
+Correct examples:
 
-The JSON must follow the response schema exactly.
+7.5
+8.2
+9.0
 
-Limit yourself to:
+Never return percentages such as 75 or 82.
 
-• Maximum 8 issues
-• Summary under 150 words
-• Review under 300 words
+CATEGORY SCORES
 
-Do not include any extra fields.
+Return categoryScores containing:
+
+security
+Evaluate vulnerabilities, unsafe input handling, exposed secrets, insecure DOM usage, authentication risks, and dependency risks.
+
+performance
+Evaluate inefficient loops, unnecessary DOM operations, memory usage, repeated work, large resources, and loading performance.
+
+codeQuality
+Evaluate readability, naming, duplication, error handling, consistency, and coding practices.
+
+architecture
+Evaluate project organization, separation of concerns, modularity, scalability, and component responsibilities.
+
+maintainability
+Evaluate how easily the project can be understood, tested, extended, debugged, and maintained.
+
+ISSUE RULES
+
+Return a maximum of 8 meaningful issues.
+
+Severity must be exactly one of:
+
+Critical
+High
+Medium
+Low
+
+For every issue return:
+
+severity
+title
+file
+line
+description
+fix
+
+Use line 0 only when the exact line cannot be determined.
+
+CONTENT LIMITS
+
+Keep the summary under 150 words.
+
+The review field may contain Markdown, but keep it under 300 words.
+
+Do not invent files or functionality that are not present in the provided project.
 
 ====================================================
 
@@ -83,16 +134,16 @@ ${projectStructure}
 
 Important Files
 
-${importantFilesList}
+${importantFilesList || "No important files detected."}
 
 ====================================================
 
-Code
+Source Code
 
-${fileContents}
+${fileContents || "No readable source files were provided."}
 `;
 };
 
 module.exports = {
-    buildPrompt
+    buildPrompt,
 };
