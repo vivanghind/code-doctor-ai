@@ -2128,3 +2128,327 @@ grid-template-columns:1fr;
 .technology-chip span {
     font-size: 22px;
 }
+
+/* =========================================
+   SCAN STATISTICS
+========================================= */
+
+.scan-statistics-card {
+    margin: 32px 0;
+    padding: 24px;
+
+    border: 1px solid #31395f;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(28,32,56,.98),
+        rgba(19,22,37,.98)
+    );
+}
+
+.scan-header {
+    margin-bottom: 22px;
+}
+
+.scan-header h2 {
+    margin-bottom: 6px;
+    color: #ffffff;
+    font-size: 24px;
+}
+
+.scan-header p {
+    color: #95a0c1;
+    font-size: 14px;
+}
+
+.scan-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+}
+
+.scan-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 22px;
+
+    border: 1px solid #343b61;
+    border-radius: 14px;
+
+    background: #171c30;
+
+    transition:
+        transform .25s ease,
+        border-color .25s ease,
+        background .25s ease;
+}
+
+.scan-item:hover {
+    transform: translateY(-4px);
+
+    border-color: #7c5cff;
+
+    background: #1b2037;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,.25);
+}
+
+.scan-icon {
+    font-size: 34px;
+    margin-bottom: 14px;
+}
+
+.scan-item strong {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.scan-item span {
+    color: #95a0c1;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* =========================================
+   AI VERDICT
+========================================= */
+
+.ai-verdict-card {
+    margin: 32px 0;
+    padding: 28px;
+
+    border: 1px solid #31395f;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        180deg,
+        rgba(28,32,56,.98),
+        rgba(19,22,37,.98)
+    );
+}
+
+.ai-header {
+    margin-bottom: 24px;
+}
+
+.ai-header h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.ai-header p {
+    color: #95a0c1;
+    font-size: 14px;
+}
+
+.verdict-content {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.verdict-score {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    height: 220px;
+
+    border: 4px solid #7c5cff;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(124,92,255,.15),
+        transparent 70%
+    );
+}
+
+.verdict-score strong {
+    font-size: 48px;
+    color: white;
+}
+
+.verdict-score span {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #95a0c1;
+}
+
+.verdict-summary {
+    padding: 20px;
+    border-radius: 14px;
+    background: #171c30;
+    border: 1px solid #343b61;
+}
+
+.verdict-summary h3 {
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.verdict-summary p {
+    color: #cfd6ef;
+    line-height: 1.8;
+}
+
+@media (max-width:900px){
+
+.verdict-content{
+
+grid-template-columns:1fr;
+
+}
+
+.verdict-score{
+
+margin:auto;
+
+}
+
+}
+
+/* =========================================
+   DOWNLOAD REPORT MENU
+========================================= */
+
+.download-menu {
+    position: relative;
+    display: inline-flex;
+}
+
+.download-report-button::before {
+    content: none;
+}
+
+.download-report-button {
+    gap: 9px;
+}
+
+.download-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.download-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 1000;
+
+    width: 245px;
+    padding: 7px;
+
+    border: 1px solid #3a4268;
+    border-radius: 13px;
+
+    background: #171c30;
+    box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.42);
+}
+
+.download-dropdown::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    right: 22px;
+
+    width: 11px;
+    height: 11px;
+
+    border-top: 1px solid #3a4268;
+    border-left: 1px solid #3a4268;
+
+    background: #171c30;
+    transform: rotate(45deg);
+}
+
+.download-dropdown button {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    border: none;
+    border-radius: 9px;
+
+    background: transparent;
+    color: #ffffff;
+
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.download-dropdown button:hover {
+    background: rgba(124, 92, 255, 0.14);
+    transform: translateX(2px);
+}
+
+.download-dropdown button > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 9px;
+    background: rgba(124, 92, 255, 0.12);
+
+    font-size: 18px;
+}
+
+.download-dropdown button > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.download-dropdown strong {
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.download-dropdown small {
+    color: #929bb9;
+    font-size: 11px;
+}
+
+@media (max-width: 650px) {
+    .download-menu {
+        width: 100%;
+    }
+
+    .download-menu .download-report-button {
+        width: 100%;
+    }
+
+    .download-dropdown {
+        right: auto;
+        left: 0;
+        width: min(245px, 100%);
+    }
+}
