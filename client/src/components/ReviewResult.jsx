@@ -7,7 +7,6 @@ import {
 import ReactMarkdown from "react-markdown";
 
 import ProjectHealth from "./ProjectHealth";
-import ScoreCard from "./ScoreCard";
 import CategoryScores from "./CategoryScores";
 import IssueStats from "./IssueStats";
 import IssueSearch from "./IssueSearch";
@@ -20,6 +19,7 @@ import DashboardStats from "./DashboardStats";
 import IssueDistribution from "./IssueDistribution";
 import ProblematicFiles from "./ProblematicFiles";
 import TechnologyStack from "./TechnologyStack";
+import ScanStatistics from "./ScanStatistics";
 
 const SEVERITY_ORDER = {
     critical: 0,
@@ -250,8 +250,6 @@ function ReviewResult({ data, meta }) {
                 issues={issues}
             />
 
-            <ScoreCard score={data.score} />
-
             <CategoryScores
                 scores={data.categoryScores}
             />
@@ -264,6 +262,7 @@ function ReviewResult({ data, meta }) {
             <TechnologyStack
                 technology={data.technology || {}}
             />
+            <ScanStatistics data={data} />
 
             {data.summary && (
                 <div className="summary-card">

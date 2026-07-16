@@ -19,30 +19,40 @@ function DashboardStats({
             .trim()
             .toLowerCase();
 
-        if (severityCount[severity] !== undefined) {
-            severityCount[severity]++;
+        if (
+            Object.prototype.hasOwnProperty.call(
+                severityCount,
+                severity
+            )
+        ) {
+            severityCount[severity] += 1;
         }
     });
 
-    const cards = [
+    const overviewCards = [
         {
             title: "Overall Score",
-            value: `${Number(score || 0).toFixed(1)}/10`,
+            value: `${Number(
+                score || 0
+            ).toFixed(1)}/10`,
             icon: "⭐",
             color: "#7c5cff",
         },
         {
-            title: "Files",
+            title: "Files Scanned",
             value: totalFiles,
             icon: "📄",
-            color: "#3b82f6",
+            color: "#4f7cff",
         },
         {
-            title: "Issues",
+            title: "Total Issues",
             value: issues.length,
             icon: "⚠️",
             color: "#f59e0b",
         },
+    ];
+
+    const severityCards = [
         {
             title: "Critical",
             value: severityCount.critical,
@@ -71,15 +81,29 @@ function DashboardStats({
 
     return (
         <section className="dashboard-stats">
-            {cards.map((card) => (
-                <StatCard
-                    key={card.title}
-                    title={card.title}
-                    value={card.value}
-                    icon={card.icon}
-                    color={card.color}
-                />
-            ))}
+            <div className="dashboard-stat-row dashboard-stat-row-overview">
+                {overviewCards.map((card) => (
+                    <StatCard
+                        key={card.title}
+                        title={card.title}
+                        value={card.value}
+                        icon={card.icon}
+                        color={card.color}
+                    />
+                ))}
+            </div>
+
+            <div className="dashboard-stat-row dashboard-stat-row-severity">
+                {severityCards.map((card) => (
+                    <StatCard
+                        key={card.title}
+                        title={card.title}
+                        value={card.value}
+                        icon={card.icon}
+                        color={card.color}
+                    />
+                ))}
+            </div>
         </section>
     );
 }
