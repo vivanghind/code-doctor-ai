@@ -2452,3 +2452,74 @@ margin:auto;
         width: min(245px, 100%);
     }
 }
+
+/* =========================================
+   VISIBLE ISSUE PIE CHART
+========================================= */
+
+.issue-pie-chart {
+    position: relative;
+    width: 100%;
+    min-height: 310px;
+    overflow: visible;
+    border-radius: 16px;
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(124, 92, 255, 0.12),
+            transparent 48%
+        );
+}
+
+.issue-pie-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+}
+
+.issue-pie-center strong {
+    color: #ffffff;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.issue-pie-center span {
+    margin-top: 7px;
+    color: #9da7c8;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+}
+
+.issue-pie-empty {
+    display: flex;
+    min-height: 270px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px dashed #394163;
+    border-radius: 16px;
+    background: rgba(15, 19, 34, 0.55);
+}
+
+.issue-pie-empty strong {
+    color: #ffffff;
+    font-size: 34px;
+}
+
+.issue-pie-empty span {
+    margin-top: 8px;
+    color: #929bb9;
+    font-size: 13px;
+}
